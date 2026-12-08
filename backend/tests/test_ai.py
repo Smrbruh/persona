@@ -12,7 +12,7 @@ def test_json_only_transport_and_evidence(evidence, accepted):
     def handle(request):
         assert request.url == "https://api.deepseek.com/chat/completions"
         payload = json.loads(request.content)
-        assert payload["max_tokens"] == 900 and payload["response_format"] == {"type": "json_object"}
+        assert payload["max_tokens"] == 2800 and payload["response_format"] == {"type": "json_object"}
         assert json.loads(payload["messages"][1]["content"]) == {"current": {"O": 57.2}, "previous": None}
         return httpx.Response(
             200,
@@ -48,7 +48,7 @@ def test_json_only_transport_and_evidence(evidence, accepted):
         transport=httpx.MockTransport(handle),
     )
     if accepted:
-        report = provider.generate(locale="en", intent="profile", scores={"O": 57.2}, previous=None)
+        report = provider.generate(locale="en", intent="reflection", scores={"O": 57.2}, previous=None)
         assert report.estimated_usd == "0.00015"
     else:
         with pytest.raises(ProviderError):

@@ -33,7 +33,7 @@ WORDS = {
         "Cross-trait patterns",
         "Methodology and provenance",
         "Response quality",
-        "Saved AI reflection",
+        "Saved personality portrait",
         "Scale position",
         "Raw score",
         "These positions span each scale's possible range. Population percentiles and personal confidence intervals are unavailable.",
@@ -51,7 +51,7 @@ WORDS = {
         "Сочетания черт",
         "Методика и источники",
         "Качество ответов",
-        "Сохранённое пояснение ИИ",
+        "Сохранённый портрет личности",
         "Положение на шкале",
         "Исходный балл",
         "Это положения в пределах возможного диапазона шкал. Популяционные процентили и индивидуальные доверительные интервалы недоступны.",
@@ -69,7 +69,7 @@ WORDS = {
         "Қасиеттердің үйлесімі",
         "Әдістеме мен дереккөздер",
         "Жауап сапасы",
-        "Сақталған ЖИ түсіндірмесі",
+        "Сақталған тұлғалық портрет",
         "Шкаладағы орны",
         "Бастапқы балл",
         "Бұл мәндер әр шкаланың мүмкін ауқымындағы орынды көрсетеді. Популяциялық пайыздық ранг пен жеке сенімділік аралығы берілмейді.",
@@ -80,6 +80,116 @@ WORDS = {
         "Сауалнама тілі",
     ),
 }
+PORTRAIT_SECTIONS = {
+    "en": (
+        "Overall picture",
+        "Openness",
+        "Conscientiousness",
+        "Extraversion",
+        "Agreeableness",
+        "Sensitivity to stress and difficult emotions",
+        "Distinctive facets",
+        "How the traits work together",
+        "Relationships and possible friction",
+        "Your descriptive portrait",
+    ),
+    "ru": (
+        "Общий образ",
+        "Открытость опыту",
+        "Организованность и ответственность",
+        "Общение и энергия",
+        "Отношение к людям",
+        "Чувствительность к стрессу и сложным эмоциям",
+        "Заметные грани",
+        "Как черты сочетаются",
+        "Отношения и возможные трудности",
+        "Ваш описательный портрет",
+    ),
+    "kk": (
+        "Жалпы бейне",
+        "Жаңалыққа ашықтық",
+        "Ұйымшылдық пен жауапкершілік",
+        "Қарым-қатынас пен қуат",
+        "Адамдарға көзқарас",
+        "Күйзеліс пен қиын сезімдерге сезімталдық",
+        "Ерекше қырлар",
+        "Қасиеттердің үйлесуі",
+        "Қарым-қатынас пен ықтимал қиындықтар",
+        "Сипаттамалық портретіңіз",
+    ),
+}
+TYPE_WORDS = {
+    "en": (
+        "Approximate four-letter type",
+        "Closest code from your Big Five profile",
+        "In everyday language",
+        "Approximate Big Five mapping, not an official MBTI result. Letters near the scale midpoint are weak preferences. N means Intuition here, not Big Five Neuroticism. Use this as a reflection prompt, not a fixed definition.",
+    ),
+    "ru": (
+        "Примерный четырёхбуквенный тип",
+        "Ближайший код по профилю Big Five",
+        "Простыми словами",
+        "Это примерное сопоставление с Big Five, а не официальный результат MBTI. Буквы рядом с серединой шкалы — слабые предпочтения. N здесь означает интуицию, а не нейротизм Big Five. Это повод для размышления, а не неизменное описание вас.",
+    ),
+    "kk": (
+        "Төрт әріптік типтің шамамен нұсқасы",
+        "Big Five бейініңізге ең жақын код",
+        "Қарапайым тілмен",
+        "Бұл — Big Five нәтижелерінің шамамен сәйкестігі, ресми MBTI нәтижесі емес. Шкала ортасына жақын әріптер әлсіз бейімдікті білдіреді. Мұндағы N — интуиция, Big Five-тегі нейротизм емес. Бұл тұрақты анықтама емес, ойлануға арналған нұсқа.",
+    ),
+}
+TYPE_LETTERS = {
+    "en": {
+        "I": "Introversion · reflective social rhythm",
+        "E": "Extraversion · interaction-led rhythm",
+        "S": "Sensing · concrete details",
+        "N": "Intuition · patterns and possibilities",
+        "T": "Thinking · consistent criteria",
+        "F": "Feeling · values and people",
+        "P": "Perceiving · flexible and open options",
+        "J": "Judging · structure and plans",
+    },
+    "ru": {
+        "I": "Интроверсия · спокойный ритм общения",
+        "E": "Экстраверсия · активное общение",
+        "S": "Практическая конкретика · внимание к деталям",
+        "N": "Интуиция · закономерности и возможности",
+        "T": "Анализ · последовательные критерии",
+        "F": "Ценности · внимание к людям",
+        "P": "Гибкость · открытые варианты",
+        "J": "Структура · планы и завершение",
+    },
+    "kk": {
+        "I": "Интроверсия · сабырлы араласу",
+        "E": "Экстраверсия · белсенді қарым-қатынас",
+        "S": "Нақтылық · деректер мен бөлшектер",
+        "N": "Интуиция · заңдылықтар мен мүмкіндіктер",
+        "T": "Талдау · дәйекті өлшемдер",
+        "F": "Құндылықтар · адамдарға назар",
+        "P": "Икемділік · ашық таңдау",
+        "J": "Құрылым · жоспар мен аяқтау",
+    },
+}
+TYPE_AXES = (
+    ("E", "I", "E", ("E2", "E3", "E4", "E5")),
+    ("O", "S", "N", ("O1", "O4", "O5")),
+    ("A", "T", "F", ("A3", "A4", "A6")),
+    ("C", "P", "J", ("C2", "C5", "C6")),
+)
+
+
+def personality_type(result: dict) -> tuple[str, list[tuple[str, float, bool]]]:
+    letters = []
+    axes = []
+    for domain, lower, upper, tie_facets in TYPE_AXES:
+        score = result["domains"][domain]["normalized_scale_score"]
+        tie_mean = sum(result["facets"][code]["normalized_scale_score"] for code in tie_facets) / len(
+            tie_facets
+        )
+        letter = upper if score > 50 or (score == 50 and tie_mean > 50) else lower
+        letters.append(letter)
+        axes.append((letter, score, abs(score - 50) <= 5))
+    return "".join(letters), axes
 
 
 @lru_cache(maxsize=1)
@@ -210,6 +320,43 @@ def report_pdf(
                 " · ".join(f"{profile['domains'][a['code']]['label']} {a['position']:.1f}" for a in high)
             )
         )
+    type_title, type_intro, type_portrait, type_note = TYPE_WORDS[locale]
+    type_code, type_axes = personality_type(result)
+    type_style = ParagraphStyle("type-code", parent=h1, fontSize=27, leading=32, textColor=ACCENT)
+    story.extend(
+        [
+            paragraph(type_title, h2),
+            paragraph(type_intro, small),
+            paragraph(type_code, type_style),
+            paragraph(type_portrait, h3),
+        ]
+    )
+    type_rows = []
+    for letter, score, weak in type_axes:
+        description = TYPE_LETTERS[locale][letter]
+        if weak:
+            description += {
+                "en": " · weak preference near midpoint",
+                "ru": " · слабое предпочтение у середины шкалы",
+                "kk": " · шкала ортасындағы әлсіз бейім",
+            }[locale]
+        type_rows.append([paragraph(letter + " · " + description), paragraph(f"{score:.1f}", small)])
+    type_table = Table(type_rows, colWidths=[325, 55])
+    type_table.setStyle(
+        TableStyle(
+            [
+                ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                ("BACKGROUND", (0, 0), (-1, -1), SOFT),
+                ("BOX", (0, 0), (-1, -1), 0.4, colors.HexColor("#DED5EF")),
+                ("INNERGRID", (0, 0), (-1, -1), 0.3, colors.white),
+                ("LEFTPADDING", (0, 0), (-1, -1), 8),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 8),
+                ("TOPPADDING", (0, 0), (-1, -1), 7),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 7),
+            ]
+        )
+    )
+    story.extend([type_table, paragraph(type_note, small)])
     story.append(paragraph(w[2], h2))
     rows = [[paragraph(w[8], small), paragraph("0–100", small)]]
     scores = []
@@ -242,7 +389,13 @@ def report_pdf(
         )
     if narrative:
         story.append(paragraph(w[7], h2))
-        for note in narrative.get("observations", [])[:5]:
+        portrait = (
+            narrative.get("prompt_version") == "persona-domain-portrait-v4"
+            and narrative.get("intent") == "profile"
+        )
+        for i, note in enumerate(narrative.get("observations", [])[:10]):
+            if portrait and i < len(PORTRAIT_SECTIONS[locale]):
+                story.append(paragraph(PORTRAIT_SECTIONS[locale][i], h3))
             story.append(paragraph(f"{note['text']} [{', '.join(note['evidence'])}]"))
         story.extend(paragraph(question, small) for question in narrative.get("questions", [])[:5])
     for domain in DOMAINS:

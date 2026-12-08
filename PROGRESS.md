@@ -20,6 +20,13 @@
 
 ## v0.2 upgrade from c569cd1
 
+### Immediate personality type estimate (2026-12-05)
+
+- Added an in-app four-letter profile code derived deterministically from the Big Five domains, with relevant facets used only to break exact midpoint ties. The type portrait describes all four preferences and flags weak preferences near the midpoint in English, Russian, and Kazakh. It needs no AI provider or external request.
+- The report and user guide explain that the code is an approximate reading of continuous IPIP Big Five scores, not an official MBTI result; N means Intuition in this mapping and differs from Big Five Neuroticism.
+- Verified: web TypeScript and ESLint, five Vitest assertions, and all 12 Playwright scenarios on desktop and mobile passed. The existing screenshots were refreshed and visually inspected with the type panel visible.
+- Added the same deterministic type code and four preference explanations to downloaded PDFs in English, Russian, and Kazakh. Backend verification after that change: 47 passed, one PostgreSQL integration test skipped because `TEST_POSTGRES_URL` was not set; Ruff lint/format and mypy passed. The existing browser suite also re-passed all 12 scenarios, including PDF downloads.
+
 | Phase | Status | Evidence and handoff |
 | --- | --- | --- |
 | P16 Independent verification | PASSED | Nine subsystem boundaries reviewed, baseline PostgreSQL load reproduced, numerical CAT restore and stop order corrected. Eight original Chromium cases passed, including both complete desktop forms. |
@@ -46,3 +53,10 @@
 The current engineering milestone is complete. Further scientific development is open to collaboration with psychologists and psychometric researchers.
 
 The handoff adds repository presentation, a synthetic product gallery, contributor guidance, and an experimental v0.2.0 release package. Independent validity, live AI provider behavior, and public deployment remain separate [release decisions](docs/RELEASE-GATES.md). See the [handoff verification](docs/VERIFICATION-V02.md#repository-handoff-verification).
+
+## Local portrait contribution review (2026-12-05)
+
+- Backend suite: 46 passed, 1 skipped. The PostgreSQL integration test was skipped because `TEST_POSTGRES_URL` was not configured. `mypy app`, Ruff lint, and Ruff formatting passed.
+- Web checks: `npm ci` completed with zero reported vulnerabilities; ESLint, TypeScript, and both Vitest tests passed. The production build passed after setting the monorepo tracing and Turbopack roots explicitly.
+- Browser checks: all 12 Playwright tests passed on desktop and mobile, including complete 120- and 300-item flows, report explanations, fictional-character matches, account/privacy, language/theme, and Research Lab. The checks confirmed five domain explanations and the closing profile summary.
+- Review screenshots were captured from a synthetic report with AI disabled: `persona-report-desktop.png`, `persona-domain-readings.png`, and `persona-report-mobile.png` in the local outputs folder. No live DeepSeek requests were made. The optional provider portrait remains covered by mock-based tests.

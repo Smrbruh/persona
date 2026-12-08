@@ -24,7 +24,8 @@ The gallery uses browser captures from a local production build and a synthetic 
 
 - **Assess and review.** Complete the IPIP-NEO-120 or IPIP-NEO-300. Versioned item banks and language overlays keep questionnaire wording and scoring reproducible. The interface is available in English, Russian, and Kazakh. Russian and Kazakh questionnaire adaptations are provisional.
 - **Explore and export.** Review domain and facet scores, keyed-response distributions, and versioned cross-trait observations. Export PDF or JSON and choose original editorial artwork independently of the scores.
-- **Discuss with optional AI.** DeepSeek can provide report-scoped interpretation after explicit consent when configured. The deterministic report is available with AI disabled.
+- **Get a four-letter type immediately.** The report locally maps the Big Five profile to an approximate code such as INFP or ENTP and explains each preference. It works with AI disabled and does not send answers to ChatGPT. This is an approximate Big Five interpretation, not an official MBTI result; the report also shows all five domain readings and 30 facets. When an operator configures optional DeepSeek, a longer integrated portrait remains available after explicit consent.
+- **Find fictional character parallels.** A small, clearly labeled editorial sample finds four characters whose estimated Big Five profiles are nearest to the user's domain pattern. It shows no match percentage and makes no claims about real people.
 - **Open the Research Lab.** Inspect item provenance, graded-response curves, synthetic adaptive replays, and recorded benchmark comparisons.
 
 ## Measurement

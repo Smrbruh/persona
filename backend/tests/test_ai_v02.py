@@ -39,4 +39,4 @@ def test_quote_reserves_both_attempts():
         "deepseek-test",
         prices=(Decimal(".1"), Decimal(".2"), Decimal(".3")),
     )
-    assert provider.reservation_microusd() == 3817
+    assert provider.reservation_microusd() == 4957

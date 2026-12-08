@@ -1,5 +1,7 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { mkdir } from "node:fs/promises";
+import { join } from "node:path";
 const origin = "http://localhost:"+(process.env.PERSONA_E2E_WEB_PORT ?? "3017");
 const base = "/api/v1";
 
@@ -39,6 +41,20 @@ for (const size of [120, 300]) test("complete IPIP-NEO-" + size + " and export i
   await expect(page.getByRole("heading",{name:"Your personality profile"})).toBeVisible();
   await page.getByRole("link",{name:"View detailed report"}).click();
   await expect(page.getByRole("heading",{name:"Facet breakdown"})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"What each domain suggests"})).toBeVisible();
+  for (const domain of ["Openness","Conscientiousness","Extraversion","Agreeableness","Neuroticism"])
+    await expect(page.getByRole("heading",{name:domain,exact:true})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"A brief portrait from your profile"})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"Your four-letter type"})).toBeVisible();
+  await expect(page.locator(".type-code")).toHaveText(/[IE][SN][TF][PJ]/);
+  await expect(page.getByRole("heading",{name:"Fictional characters with a similar profile"})).toBeVisible();
+  const screenshotDir=process.env.PERSONA_SCREENSHOT_DIR;
+  if (screenshotDir && size===120) {
+    await mkdir(screenshotDir,{recursive:true});
+    await page.screenshot({path:join(screenshotDir,info.project.name==="desktop"?"persona-report-desktop.png":"persona-report-mobile.png"),fullPage:true,animations:"disabled"});
+    if (info.project.name==="desktop")
+      await page.locator(".domain-readings").screenshot({path:join(screenshotDir,"persona-domain-readings.png"),animations:"disabled"});
+  }
   const jsonPromise=page.waitForEvent("download");
   await page.getByRole("link",{name:"Export JSON"}).click();
   expect((await jsonPromise).suggestedFilename()).toBe("persona-report.json");
