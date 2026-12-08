@@ -11,6 +11,27 @@ from test_api import ORIGIN, PREFIX, ROOT, begin, finish, migrate
 from app.ai import Generation, Narrative, Usage
 from app.config import Settings
 from app.main import create_app
+from app.report_pdf import personality_type
+
+
+def test_pdf_four_letter_type_is_derived_from_domains_and_facets():
+    result = {
+        "domains": {
+            code: {"normalized_scale_score": score}
+            for code, score in {"E": 80, "O": 80, "A": 20, "C": 20}.items()
+        },
+        "facets": {
+            f"{domain}{facet}": {"normalized_scale_score": 50} for domain in "OCEA" for facet in range(1, 7)
+        },
+    }
+    assert personality_type(result)[0] == "ENTP"
+    for domain in "EOAC":
+        result["domains"][domain]["normalized_scale_score"] = 50
+    for code in ("E2", "O1", "A3", "C2"):
+        result["facets"][code]["normalized_scale_score"] = 80
+    code, axes = personality_type(result)
+    assert code == "ENFJ"
+    assert all(weak for _, _, weak in axes)
 
 
 def test_consent_and_optional_storage(tmp_path, monkeypatch):
@@ -26,7 +47,8 @@ def test_consent_and_optional_storage(tmp_path, monkeypatch):
         def generate(self, **kwargs):
             self.calls += 1
             assert set(kwargs) == {"locale", "intent", "scores", "previous"}
-            assert set(kwargs["scores"]) == set("OCEAN")
+            expected = set("OCEAN") | {f"{domain}{facet}" for domain in "OCEAN" for facet in range(1, 7)}
+            assert set(kwargs["scores"]) == expected
             assert kwargs["previous"] is None
             note = Narrative.model_validate(
                 {

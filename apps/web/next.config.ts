@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
+import { resolve } from "node:path";
+const monorepoRoot = resolve(__dirname, "../..");
 const backend = process.env.API_INTERNAL_URL ?? "http://127.0.0.1:8000";
 const config: NextConfig = {
+  outputFileTracingRoot: monorepoRoot,
+  turbopack: { root: monorepoRoot },
   poweredByHeader: false,
   output: process.env.PERSONA_STANDALONE === "1" ? "standalone" : undefined,
   async rewrites() {

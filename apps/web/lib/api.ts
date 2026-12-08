@@ -26,7 +26,9 @@ export interface Report {
 }
 export interface Profile { username: string | null; ai_enabled: boolean; research_enabled: boolean; research_withdrawal: boolean }
 export interface Notes {
-  turns?: {intent:string;focus:string[];locale:string; observations: {text:string;evidence:string[]}[];questions:string[]}[];
+  prompt_version?:string;
+  intent?:string;
+  turns?: {intent:string;focus:string[];locale:string;prompt_version?:string;observations: {text:string;evidence:string[]}[];questions:string[]}[];
   observations: {text: string; evidence: string[]}[];
   questions: string[];
 }

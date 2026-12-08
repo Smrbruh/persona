@@ -99,6 +99,7 @@ def generate_narrative(
             "intent": body.intent,
             "focus": body.focus,
             "locale": body.locale,
+            "prompt_version": PROMPT_VERSION,
             **generated.narrative.model_dump(),
         }
     )
@@ -109,6 +110,7 @@ def generate_narrative(
         "model": generated.model,
         "estimated_usd": generated.estimated_usd,
         "prompt_version": PROMPT_VERSION,
+        "intent": body.intent,
         "locale": body.locale,
     }
     db.commit()

@@ -8,6 +8,9 @@ import { Notes, Profile, Questions, Report, Summary, api, domainOrder, url } fro
 import { Key, Locale, Translate, messages, nameOf, textOf } from "@/lib/locale";
 import { Issue, State, useData } from "./common";
 import { TraitRadar } from "./charts";
+import { MediaMatches } from "./media-matches";
+import { DomainReadings } from "./domain-readings";
+import { TypePortrait } from "./type-portrait";
 
 const facets: Record<string, [string,string]> = {
   O1:["Воображение","Қиял"],O2:["Интерес к искусству","Өнерге қызығушылық"],O3:["Эмоциональность","Эмоцияны сезіну"],
@@ -22,13 +25,25 @@ const facets: Record<string, [string,string]> = {
   N4:["Смущение","Қысылу"],N5:["Невоздержанность","Өзін тежей алмау"],N6:["Уязвимость","Осалдық"],
 };
 const intents = {
-  profile: ["Trait explanation","Обзор черт","Қасиеттерді шолу"],
+  profile: ["Personality portrait","Портрет личности","Тұлғалық портрет"],
   facet: ["Facet evidence","Грани и ответы","Қырлар мен жауаптар"],
   contrast: ["Contrasting tendencies","Различия склонностей","Бейімділік айырмасы"],
   reflection: ["Reflection questions","Вопросы для размышления","Рефлексия сұрақтары"],
   communication: ["Communication preferences","Особенности общения","Қарым-қатынас қалауы"],
   history: ["Historical comparison","Сравнение во времени","Уақыт бойынша салыстыру"],
 } as const;
+const portraitSections = [
+  ["Overall picture","Общий образ","Жалпы бейне"],
+  ["Openness","Открытость опыту","Жаңалыққа ашықтық"],
+  ["Conscientiousness","Организованность и ответственность","Ұйымшылдық пен жауапкершілік"],
+  ["Extraversion","Общение и энергия","Қарым-қатынас пен қуат"],
+  ["Agreeableness","Отношение к людям","Адамдарға көзқарас"],
+  ["Sensitivity to stress and difficult emotions","Чувствительность к стрессу и сложным эмоциям","Күйзеліс пен қиын сезімдерге сезімталдық"],
+  ["Distinctive facets","Заметные грани","Ерекше қырлар"],
+  ["How traits work together","Как черты сочетаются","Қасиеттердің үйлесуі"],
+  ["Relationships and possible friction","Отношения и возможные трудности","Қарым-қатынас пен ықтимал қиындықтар"],
+  ["Your descriptive portrait","Ваш описательный портрет","Сипаттамалық портретіңіз"],
+];
 type Interpretation={version:string;relative_profile:{code:string;position:number}[];domains:Record<string,{label:string;definition:string}>;facets:Record<string,{label:string;definition:string}>;patterns:{id:string;reflection:string;question:string;evidence:{code:string;position:number}[]}[]};
 const format = (value:number, locale:Locale) => new Intl.NumberFormat(locale,{maximumFractionDigits:1}).format(value);
 
@@ -83,6 +98,10 @@ export function Reports({id,t,locale,detailed,lightweight}: {id:string;t:Transla
       <CharacterPanel lightweight={lightweight} avatar={avatar} choose={setAvatar} locale={locale}
         scores={domainOrder.map(code=>[nameOf(locale,code),domainScores[code]])}/>
     </div>
+    <DomainReadings scores={domainScores} facetScores={Object.fromEntries(Object.entries(score.facets).map(([code,value])=>[code,value.normalized_scale_score]))} locale={locale}/>
+    <TypePortrait domains={domainScores} facets={Object.fromEntries(Object.entries(score.facets).map(([code,value])=>[code,value.normalized_scale_score]))} locale={locale}/>
+    {profile.data?.ai_enabled && <Assistant id={id} locale={locale} t={t} comparison={comparison} evidenceName={evidenceName}/>}
+    <MediaMatches scores={domainScores} locale={locale}/>
     <div className="report-grid">
       <section className="panel report-block"><h2>{t("domainProfile")}</h2><TraitRadar locale={locale} scores={domainScores}/>
         <p className="muted">{t("range")}</p></section>
@@ -139,7 +158,6 @@ export function Reports({id,t,locale,detailed,lightweight}: {id:string;t:Transla
     <section className="panel report-block report-method"><h2><Info size={19}/>{t("methodology")}</h2>
       <p>{t("methodCopy")}</p><p>{t("limitsCopy")}</p>
       <p className="muted">{t("version")} {score.instrument_version} · {score.scoring_version}</p></section>
-    {profile.data?.ai_enabled && <Assistant id={id} locale={locale} t={t} comparison={comparison} evidenceName={evidenceName}/>}
     {profile.data?.research_enabled && (score.questionnaire_language??"en")==="en" && <Contribution id={id} t={t}/>}
   </div>;
 }
@@ -158,16 +176,16 @@ function Assistant({id,locale,t,comparison,evidenceName}: {
     setBusy(true);setError(undefined);
     const selected = intent==="history" && !comparison ? "profile" : intent;
     try {
-      await api(url(id)+"/ai",method,method==="POST"?{consent:true,locale,intent:selected,focus:focus?[focus]:[],previous_id:selected==="history"?comparison:null}:undefined);
+      await api(url(id)+"/ai",method,method==="POST"?{consent:true,locale,intent:selected,focus:focus && selected!=="profile"?[focus]:[],previous_id:selected==="history"?comparison:null}:undefined);
       stored.retry();setConsent(false);
     } catch (error) {setError(error);} finally {setBusy(false);}
   }
   return <section className="panel report-block report-method"><h2><Sparkles size={19}/>{t("ai")}</h2><p>{t("aiNote")}</p>
     <Issue t={t} error={error ?? stored.error}/>
-    {stored.data && <>{(stored.data.turns??[{...stored.data,intent:"profile",focus:[],locale}]).map((turn,j)=><details key={j} open={j===(stored.data?.turns?.length??1)-1}><summary>{intents[turn.intent as keyof typeof intents]?.[index]??t("ai")}</summary><ul>{turn.observations.map((note,i)=><li key={i}>{note.text} ({note.evidence.map(evidenceName).join(", ")})</li>)}</ul><ul>{turn.questions.map((question,i)=><li key={i}>{question}</li>)}</ul></details>)}
+    {stored.data && <>{(stored.data.turns??[{...stored.data,intent:stored.data.intent??"profile",focus:[],locale}]).map((turn,j)=><details key={j} open={j===(stored.data?.turns?.length??1)-1}><summary>{intents[turn.intent as keyof typeof intents]?.[index]??t("ai")}</summary><div className="portrait-sections">{turn.observations.map((note,i)=><article key={i}>{turn.prompt_version==="persona-domain-portrait-v4" && turn.intent==="profile" && <h3>{portraitSections[i]?.[index] ?? t("ai")}</h3>}<p>{note.text}</p><p className="muted">{note.evidence.map(evidenceName).join(" · ")}</p></article>)}</div><ul>{turn.questions.map((question,i)=><li key={i}>{question}</li>)}</ul></details>)}
       <button className="button secondary" disabled={busy} onClick={()=>request("DELETE")}>{t("clearAi")}</button></>}
     <label className="check-row"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)}/>{t("aiConsent")}</label>
-    <label className="check-row">{t("assistantFocus")} <select value={focus} onChange={e=>setFocus(e.target.value)}><option value="">{t("domainProfile")}</option>{[...domainOrder,...Object.keys(facets)].map(code=><option value={code} key={code}>{evidenceName(code)}</option>)}</select></label>
+    <label className="check-row">{t("assistantFocus")} <select disabled={intent==="profile"} value={focus} onChange={e=>setFocus(e.target.value)}><option value="">{t("domainProfile")}</option>{[...domainOrder,...Object.keys(facets)].map(code=><option value={code} key={code}>{evidenceName(code)}</option>)}</select></label>
     <div className="actions"><select aria-label={t("ai")} value={intent==="history" && !comparison ? "profile" : intent}
       onChange={e=>setIntent(e.target.value as keyof typeof intents)}>
       {Object.entries(intents).filter(([key])=>key!=="history" || comparison).map(([key,labels])=><option key={key} value={key}>{labels[index]}</option>)}
