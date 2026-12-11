@@ -12,7 +12,7 @@ PERSONA is open-source software for private Big Five self-assessment and experim
 
 **Two fixed forms (120 or 300 items) · Five domains · Thirty facets · Three interface languages**
 
-## In the application
+## In the applications
 
 <picture>
   <img src="assets/github/product/landing.webp" alt="PERSONA landing page with three original editorial characters" width="1440">
